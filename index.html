@@ -779,20 +779,40 @@ button,label,select{touch-action:manipulation;-webkit-tap-highlight-color:transp
 .cv,.cv.left,#wv{position:fixed;top:calc(8px + var(--st));right:calc(8px + var(--sr));bottom:auto;left:auto;width:min(400px,calc(100% - 80px));max-height:calc(100dvh - 16px - var(--st) - var(--sb));border-radius:12px;padding-bottom:12px}
 #wv iframe,#wv .short{height:230px}
 }
+#iexp{display:flex;align-items:center;gap:7px;min-height:36px;margin:8px -32px 2px 0;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:14px;font-weight:600;white-space:nowrap}#iexp:hover{border-color:var(--mut)}#iexp[hidden]{display:none}
+/* ---------- graph ---------- */
+#gx{--gw:light-dark(#c9372c,#f0786c);--gc:light-dark(#2f6fc4,#6ea8f2);--gr:light-dark(#0085c2,#35a7dd);--gsn:light-dark(#9159c2,#b185d9);--gwi:light-dark(#45656b,#9dbcc2);--gg:light-dark(#d3dfe1,#35474b);width:min(1560px,96vw);max-width:none;height:min(820px,92dvh);max-height:none;padding:16px 20px 14px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 8px 40px #0006;overflow:hidden;overscroll-behavior:contain}
+#gx[open]{display:flex;flex-direction:column}#gx::backdrop{background:#0008}
+#gtop{display:flex;align-items:flex-start;gap:8px 16px;flex-wrap:wrap;margin-bottom:10px;position:relative;padding-right:48px}#gtop>div:first-child{flex:1 1 240px;min-width:0}#gname{margin:0;font-size:22px;font-weight:800;line-height:1.2}#gsub{margin:2px 0 0;font-size:14px;color:var(--mut)}
+#gday{display:flex;gap:6px}#gday button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-weight:600}#gday button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#gclose{position:absolute;top:0;right:-6px;width:44px;height:44px;padding:0;border:0;background:none;font-size:26px;line-height:1;border-radius:8px}
+#gbody{position:relative;flex:1;min-height:0;display:flex}#gax{flex:none;width:36px;height:100%;overflow:visible}#gsc{flex:1;min-width:0;height:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#gsc:focus-visible{outline-offset:0}#gin{position:relative;height:100%;cursor:crosshair}#gs{display:block;height:100%}
+#gbody text{font-size:12px;fill:var(--mut);font-variant-numeric:tabular-nums}#gbody .d{font-size:14px;font-weight:600;fill:var(--ink)}#gbody .h{font-size:13px;font-weight:600;fill:var(--ink);stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;paint-order:stroke}#gax{position:relative;z-index:1;pointer-events:none}
+#gline{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--ink);pointer-events:none}#gline[hidden]{display:none}
+#gtip{position:absolute;top:50px;left:0;z-index:2;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 12px #0004;padding:10px 12px;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}#gtip[hidden]{display:none}#gtip b{display:block;font-size:14px}#gtip dl{display:grid;grid-template-columns:auto auto;gap:0 14px;margin:4px 0 0}#gtip dt{color:var(--mut)}#gtip dd{margin:0;font-weight:600}
+#gmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;text-align:center;color:var(--mut);pointer-events:none}#gmsg:empty{display:none}
+#gkey{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:13px;color:var(--mut)}#gkey span{display:flex;align-items:center;gap:6px}#gkey i{width:20px;height:3px;border-radius:2px}#gkey i.k{width:12px;height:12px}
+#gread{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px),(max-height:500px){#gx{width:100vw;height:100dvh;border-radius:0;padding:calc(10px + var(--st)) calc(12px + var(--sr)) calc(10px + var(--sb)) calc(10px + var(--sl))}#iexp{min-height:44px}}
+@media(max-width:600px){#gday{flex:1 1 100%;margin-right:-48px}#gday button{flex:1}}
+@media(max-height:500px){#gkey{display:none}#gtop{margin-bottom:4px}#gtop>div:first-child{flex:1 1 0}}
 </style></head><body>
 <div id="app">
 <main id="stage"><div id="map" aria-label="Map of Latvia"></div><div id="msg" role="status"></div>
-<div id="info" hidden><button id="ix" type="button" aria-label="Close info window">×</button><span id="itime"></span><b id="imain"></b><span id="iwind"><svg viewBox="-8 -8 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6V-6M-4-2L0-6L4-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></span></div>
+<div id="info" hidden><button id="ix" type="button" aria-label="Close info window">×</button><span id="itime"></span><b id="imain"></b><span id="iwind"><svg viewBox="-8 -8 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6V-6M-4-2L0-6L4-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></span><button id="iexp" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 2h4v4M14 2L9.5 6.5M6 14H2v-4M2 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Expand to 10-day graph</button></div>
 <aside class="cv" id="cv" aria-label="Road camera" hidden><button id="cx" type="button" aria-label="Close camera">×</button><b></b><span class="sub"></span><button class="pic" type="button"></button><dl></dl><p class="at"></p></aside>
 <aside class="cv" id="wv" aria-label="Web camera" hidden><button id="wx" type="button" aria-label="Close camera">×</button><b></b><span class="sub"></span><div class="vs"></div><button class="pic" type="button"></button><video controls muted autoplay playsinline hidden></video><iframe title="Live camera" allow="autoplay; fullscreen" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe><p class="at"></p><div><a target="_blank" rel="noopener noreferrer"></a></div></aside>
 <dialog id="big" aria-label="Camera picture"><img alt=""></dialog>
+<dialog id="gx" aria-labelledby="gname"><div id="gtop"><div><h2 id="gname"></h2><p id="gsub" role="status"></p></div><div id="gday" role="group" aria-label="Days in view"><button type="button" data-d="3">3 days</button><button type="button" data-d="5">5 days</button><button type="button" data-d="10">10 days</button></div><button id="gclose" type="button" aria-label="Close graph">×</button></div>
+<div id="gbody"><svg id="gax" aria-hidden="true"></svg><div id="gsc" tabindex="0" role="group" aria-label="Forecast graph. Use the left and right arrow keys to read it hour by hour."><div id="gin"><svg id="gs" aria-hidden="true"></svg><div id="gline" hidden></div></div></div><div id="gtip" hidden></div><p id="gmsg"></p></div>
+<div id="gkey"><span><i style="background:linear-gradient(90deg,var(--gw) 50%,var(--gc) 50%)"></i>Temperature above and below 0 °C</span><span><i class="k" style="background:var(--gr)"></i>Rain</span><span><i class="k" style="background:var(--gsn)"></i>Snow</span><span><i style="background:var(--gwi)"></i>Wind</span><span><i class="k" style="background:var(--gg)"></i>Gusts</span></div><p id="gread" aria-live="polite"></p></dialog>
 <div id="legend"><div class="t"><b id="ltitle"></b><span id="under"></span></div><div class="ramp" id="ramp"></div><div class="nums" id="nums"></div><div id="snowkey"><div class="ramp" id="ramp2"></div><span>Purple means snow (forecast only)</span></div></div></main>
 <section id="bar" aria-label="Time">
 <div class="top"><button id="play" class="btn">Play</button><button id="prev" class="btn step" aria-label="One step back">‹</button><button id="next" class="btn step" aria-label="One step forward">›</button><div id="when"><b></b><span></span></div><button id="nowb" class="btn">Now</button></div>
 <div id="tl"><svg id="tls" aria-hidden="true"></svg><div id="head"></div><input id="slider" type="range" min="0" max="1" step="1" value="0" aria-label="Forecast time"></div>
 </section>
 <aside id="side">
-<div class="ttl"><h1>Latvia rain map</h1><span id="ver">v1.01.01</span></div><p id="status">Loading the forecast</p>
+<div class="ttl"><h1>Latvia rain map</h1><span id="ver">v1.01.02</span></div><p id="status">Loading the forecast</p>
 <div class="find"><input id="q" type="search" placeholder="Find a town" autocomplete="off" aria-label="Find a town"><button id="loc" class="btn">My location</button><div id="hits" hidden></div></div>
 <p id="pname"></p><p id="phead">Loading</p><p id="psub"></p>
 <div id="cmpbox"></div>
@@ -853,20 +873,20 @@ const limMsg=()=>limT?`The ${limT} limit of the forecast service is used up. Try
 // The saved forecast of the nearest grid point, for when the exact place cannot be loaded.
 function nearPt(){if(!D)return null;let b=0,m=1e9;for(let i=0;i<NG;i++){const q=(LATS[i]-place.lat)**2+((LONS[i]-place.lon)*.55)**2;if(q<m){m=q;b=i}}
   const o={g:1,t0:D.t0,n:D.n,at:D.at,near:1,v:{}};for(const k in D.v)o.v[k]=Int16Array.from({length:D.n},(_,h)=>D.v[k][h*NG+b]);return o}
-async function api(lat,lon,vars,models){if(now()<lim)throw Error('limit');
-  const u='https://api.open-meteo.com/v1/forecast?latitude='+lat.join()+'&longitude='+lon.join()+'&hourly='+vars.join()+'&forecast_hours='+HOURS+'&timeformat=unixtime&timezone=GMT&wind_speed_unit=ms'+(models?'&models='+models.join():'');
+async function api(lat,lon,vars,models,hrs=HOURS){if(now()<lim)throw Error('limit');
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+lat.join()+'&longitude='+lon.join()+'&hourly='+vars.join()+'&forecast_hours='+hrs+'&timeformat=unixtime&timezone=GMT&wind_speed_unit=ms'+(models?'&models='+models.join():'');
   const c=new AbortController,to=setTimeout(()=>c.abort(),45000);
   try{const r=await fetch(u,{signal:c.signal}),j=await r.json().catch(()=>null);
     if(r.status===429)throw limited(j?.reason||'');
     if(!r.ok||!j||j.error)throw Error('bad');
     return Array.isArray(j)?j:[j]}finally{clearTimeout(to)}}
-async function load(lat,lon){
-  const[a,b]=await Promise.all([api(lat,lon,['precipitation'],MODELS.map(m=>m[0])),api(lat,lon,EXTRA)]);
+async function load(lat,lon,hrs=HOURS,ex=EXTRA){
+  const[a,b]=await Promise.all([api(lat,lon,['precipitation'],MODELS.map(m=>m[0]),hrs),api(lat,lon,ex,null,hrs)]);
   const g=lat.length,o={g,t0:a[0].hourly.time[0],n:a[0].hourly.time.length,at:now(),v:{}};
   const off=Math.round((o.t0-b[0].hourly.time[0])/H);
   const fill=(k,src,key,sh)=>{const A=o.v[k]=new Int16Array(o.n*g).fill(NUL);for(let i=0;i<g;i++){const v=src[i].hourly[key];if(v)for(let h=0;h<o.n;h++){const x=v[h+sh];if(x!=null)A[h*g+i]=Math.round(x*sc(k))}}};
   MODELS.forEach((m,i)=>fill('P'+i,a,'precipitation_'+m[0],0));
-  EXTRA.forEach(k=>fill(k,b,k,off));
+  ex.forEach(k=>fill(k,b,k,off));
   return o}
 const enc=a=>{const b=new Uint8Array(a.buffer);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 const dec=s=>new Int16Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
@@ -1027,12 +1047,12 @@ function info(){
   if(w&&(wl||S.flow)){const g=w.g!==null?`usts ${w.g} m/s`:'';
     line=wl?[w.calm?'':'From the '+w.from,g&&(w.calm?'G':'g')+g].filter(Boolean).join(', '):`Wind ${rad?'now ':''}${w.calm?'calm':w.sp+' m/s from the '+w.from}`}
   $('itime').textContent=rad?hh(f.t):`${dd(f.t-H)}, ${hh(f.t-H)}–${hh(f.t)}`;$('imain').textContent=main;
-  $('iwind').hidden=!line;$('iwind').lastChild.textContent=line;
+  $('iexp').hidden=!inside;$('iwind').hidden=!line;$('iwind').lastChild.textContent=line;
   const a=$('iwind').firstChild;a.style.display=w&&!w.calm?'':'none';if(w)a.style.transform=`rotate(${w.deg+180}deg)`;
   el.hidden=false;const W=el.offsetWidth,T=el.offsetHeight;let x=p.x-W/2,y=p.y-T-16;if(y<8)y=p.y+20;
   x=Math.max(8,Math.min(sz.x-W-8,x));y=Math.max(8,Math.min(sz.y-T-8,y));el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`}
 $('ix').onclick=()=>{infoOn=false;info()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!camNow&&!webNow&&e.target.id!=='q'){infoOn=false;info()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!camNow&&!webNow&&!$('gx').open&&e.target.id!=='q'){infoOn=false;info()}});
 map.on('move',info);
 
 // ---------- moving wind ----------
@@ -1135,7 +1155,7 @@ $('play').onclick=play;$('prev').onclick=()=>go(Math.ceil(pos)-1);$('next').oncl
 $('slider').oninput=e=>go(+e.target.value);
 {const t=$('tl'),mv=e=>{const r=t.getBoundingClientRect();go(Math.floor((e.clientX-r.left)/r.width*frames.length))};let on=false;
 t.onpointerdown=e=>{if(e.button)return;on=true;t.setPointerCapture(e.pointerId);mv(e)};t.onpointermove=e=>on&&mv(e);t.onpointerup=t.onpointercancel=()=>on=false}
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|BUTTON/.test(e.target.tagName)||e.target.closest?.('#map'))return;if(e.key===' '){e.preventDefault();play()}else if(e.key==='ArrowLeft')go(Math.ceil(pos)-1);else if(e.key==='ArrowRight')go(Math.floor(pos)+1)});
+addEventListener('keydown',e=>{if($('gx').open||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|BUTTON/.test(e.target.tagName)||e.target.closest?.('#map'))return;if(e.key===' '){e.preventDefault();play()}else if(e.key==='ArrowLeft')go(Math.ceil(pos)-1);else if(e.key==='ArrowRight')go(Math.floor(pos)+1)});
 
 // ---------- place panel ----------
 let ptN=0;
@@ -1168,6 +1188,81 @@ function pick(t){$('q').value='';$('hits').hidden=true;$('q').blur();choose({n:t
 $('q').oninput=()=>{hi=0;search()};$('q').onblur=()=>setTimeout(()=>{if(!$('hits').contains(document.activeElement))$('hits').hidden=true},100);$('q').onfocus=search;
 $('q').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,Math.min(hits.length-1,hi+(e.key==='ArrowDown'?1:-1)));search()}else if(e.key==='Enter'&&hits[hi])pick(hits[hi]);else if(e.key==='Escape')$('hits').hidden=true};
 $('loc').onclick=()=>{const b=$('loc'),bad=t=>{b.textContent=t;setTimeout(()=>b.textContent='My location',4000)};if(!navigator.geolocation)return bad('Not available');b.textContent='Finding';navigator.geolocation.getCurrentPosition(p=>{b.textContent='My location';const{latitude:a,longitude:o}=p.coords;FB.contains([a,o])?choose({n:'My location',lat:a,lon:o},true):bad('Outside the map')},()=>bad('Not available'),{timeout:10000})};
+
+// ---------- 10-day graph ----------
+// Same consensus as the map for rain. Later days rest on fewer models, so the readout says how many.
+const GH=241,GEX=[...EXTRA,'pressure_msl','relative_humidity_2m','uv_index','is_day'];
+let GP=null,gDays=10,gN=0,gM=null,gI=-1; // GP: {k: place key, o: data, short: saved 5 days only}; gM: geometry of the drawn graph
+const gKey=()=>place.lat.toFixed(3)+','+place.lon.toFixed(3);
+const gv=(k,h)=>GP.o.v[k]?at(GP.o,k,h,0):NaN,gRain=h=>rainAt(GP.o,h,0,'all');
+const ray=(n,a,b,x,y)=>Array.from({length:n},(_,i)=>{const t=i*2*Math.PI/n,c=Math.cos(t),s=Math.sin(t);return`M${(x+c*a).toFixed(1)} ${(y+s*a).toFixed(1)}L${(x+c*b).toFixed(1)} ${(y+s*b).toFixed(1)}`}).join('');
+const ICO=(()=>{const cl=(x,y,k,o=1)=>`<path transform="translate(${x} ${y}) scale(${k})" opacity="${o}" d="M-7 5a4.5 4.5 0 0 1-.5-9A6.5 6.5 0 0 1 4.8-4.5 4.8 4.8 0 0 1 6.5 5Z" fill="var(--mut)"/>`,
+  sun=(x,y,k)=>`<circle cx="${x}" cy="${y}" r="${4.5*k}" fill="#e8a317"/><path d="${ray(8,6.3*k,8.6*k,x,y)}" stroke="#e8a317" stroke-width="1.5" stroke-linecap="round"/>`,
+  moon=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M2-7A7 7 0 1 0 7 3 6 6 0 0 1 2-7Z" fill="#8b8fc7"/>`,
+  dr=(x,c)=>`<path d="M${x} 6l-1.5 4" stroke="var(--gr)" stroke-width="1.8" stroke-linecap="round"/>`,fl=x=>`<path d="${ray(6,0,2.4,x,8.5)}" stroke="var(--gsn)" stroke-width="1.2" stroke-linecap="round"/>`;
+  return{sun:sun(0,0,1),moon:moon(0,0,1),psun:sun(4,-4,.75)+cl(-1,2,.9),pmoon:moon(5,-4,.75)+cl(-1,2,.9),cloud:cl(0,0,1.1),rain:cl(0,-2,1)+dr(-4)+dr(1)+dr(6),snow:cl(0,-2,1)+fl(-4)+fl(4),mix:cl(0,-2,1)+dr(-3)+fl(4)}})();
+const INAMES={sun:'Clear',moon:'Clear',psun:'Partly cloudy',pmoon:'Partly cloudy',cloud:'Cloudy',rain:'Rain',snow:'Snow',mix:'Rain and snow'};
+function gIcon(a,b){let p=0,s=0,c=0,n=0;for(let h=a;h<=b;h++){const r=gRain(h);if(r>=.1){p+=r;s+=r*Math.min(1,snowShare(GP.o,h,0))}const q=gv('cloud_cover',h);if(q===q){c+=q;n++}}
+  if(p>0){const k=s/p;return k>.8?'snow':k>.2?'mix':'rain'}if(!n)return'';c/=n;const m=a+b>>1,d=gv('is_day',m),hr=+hh(GP.o.t0+m*H).slice(0,2),day=d===d?d>.5:hr>8&&hr<17;return c>75?'cloud':c>25?day?'psun':'pmoon':day?'sun':'moon'}
+const nice=(lo,hi,n)=>{const st=[.5,1,2,5,10,20].find(s=>(hi-lo)/s<=n)||50;return{lo:Math.floor(lo/st)*st,hi:Math.ceil(hi/st)*st,st}};
+function gDraw(){
+  const o=GP?.o,sc0=$('gsc'),W=sc0.clientWidth,Hh=sc0.clientHeight;gHide();
+  $('gday').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===gDays));
+  if(!o||!W||Hh<80){$('gs').innerHTML=$('gax').innerHTML='';$('gin').style.width='';gM=null;return}
+  const s=firstH(o);let e=o.n-1;while(e>s&&!(gv('temperature_2m',e)===gv('temperature_2m',e)))e--;
+  const n=e-s+1,px=W/Math.min(n,gDays*24),w=n*px,X=h=>(h-s+1)*px,t0=o.t0+(s-1)*H,day=px*24,a=Math.max(0,s-1);
+  // three charts on one time axis, each with its own scale
+  const top=day>=106?46:26,foot=18,arr=38,gap=Hh>430?36:25,free=Hh-top-foot-arr-gap*3,hT=free*.48,hR=free*.22,hW=free*.3,yT=top+gap,yR=yT+hT+gap,yW=yR+hR+gap,yA=yW+hW;
+  const L=(k)=>{const q=[];for(let h=a;h<=e;h++){const v=gv(k,h);if(v===v)q.push([X(h),v,h])}return q},T=L('temperature_2m'),Wi=L('wind_speed_10m'),Gu=L('wind_gusts_10m');if(!T.length)return;
+  const tv=T.map(q=>q[1]),t=nice(Math.min(...tv),Math.max(...tv)+.01,hT<130?4:6),head=hT>110?30:20,YT=v=>yT+hT-(v-t.lo)/(t.hi-t.lo)*(hT-head);
+  const R=Array.from({length:n},(_,i)=>gRain(s+i)),r=nice(0,Math.max(1,...R.filter(v=>v===v)),hR<60?2:3),YR=v=>yR+hR-v/r.hi*hR;
+  const u=nice(0,Math.max(5,...Gu.map(q=>q[1]),...Wi.map(q=>q[1])),hW<80?2:4),YW=v=>yW+hW-v/u.hi*hW;
+  let g='',ax='';const f1=v=>v.toFixed(1),path=(A,Y)=>A.map((q,i)=>(i?'L':'M')+f1(q[0])+' '+f1(Y(q[1]))).join(''),area=(A,Y,b)=>A.length?path(A,Y)+`L${f1(A.at(-1)[0])} ${f1(b)}L${f1(A[0][0])} ${f1(b)}Z`:'';
+  for(const[q,Y]of[[t,YT],[r,YR],[u,YW]])for(let v=q.lo;v<=q.hi+1e-6;v+=q.st){const y=Y(v);g+=seg(0,y,w,1,v===0&&q===t&&q.lo<0?'var(--mut)':'var(--line)');ax+=`<text x="30" y="${f1(y+4)}" text-anchor="end">${+v.toFixed(1)}${q===t?'°':''}</text>`}
+  for(const[y,n]of[[yT,'Temperature, °C'],[yR,'Rain and snow per hour, mm'],[yW,'Wind and gusts, m/s']])ax+=`<text class="h" x="4" y="${y-9}">${n}</text>`;
+  // days
+  const mid=[];for(let h=s-1;h<=e;h++)if(h===s-1||hh(o.t0+h*H)==='00:00')mid.push(h);mid.push(e);
+  const cum=totals(o,0,'all',s,e);cum.forEach((v,i)=>{if(v!==v)cum[i]=i?cum[i-1]:0});
+  for(let i=0;i<mid.length-1;i++){const A=mid[i],B=mid[i+1],x=X(A),dw=(B-A)*px,at0=o.t0+A*H;if(i)g+=seg(x,0,1,Hh-foot,'var(--mut)','opacity=".55"');
+    if(dw>=30){const nm=dw>=78?dd(at0):dw>=46?fmt({weekday:'short',day:'numeric'}).format(at0*1e3).replace(',',''):fW.format(at0*1e3);g+=`<text class="d" x="${f1(x+(dw<46?3:5))}" y="15"${dw<46?' style="font-size:12px"':''}>${nm}</text>`}
+    if(top>40&&dw>=100){const d=tv.filter((_,j)=>T[j][2]>=A&&T[j][2]<=B),z=v=>(Math.round(v)||0)+'°',mmT=cum[B-s]-(A>=s?cum[A-s]:0);g+=`<text x="${f1(x+5)}" y="33">${z(Math.max(...d))} / ${z(Math.min(...d))}  ${mmT<.05?'dry':mm(mmT)}</text>`}}
+  // rain, snow
+  const bw=Math.max(1,px-(px>4?1.5:px>2?.6:0));R.forEach((v,i)=>{if(!(v>=.05))return;const k=snowShare(o,s+i,0),hg=yR+hR-YR(v);g+=seg(X(s+i)-px+(px-bw)/2,yR+hR-hg,bw,hg,k>.5?'var(--gsn)':'var(--gr)',px>5?'rx="1.5"':'')});
+  // wind
+  g+=`<path d="${area(Gu,YW,yW+hW)}" fill="var(--gg)"/><path d="${path(Wi,YW)}" fill="none" stroke="var(--gwi)" stroke-width="2" stroke-linejoin="round"/>`;
+  // temperature: red above zero, blue below
+  const zo=Math.max(0,Math.min(1,(YT(0)-YT(t.hi))/(YT(t.lo)-YT(t.hi))));
+  g+=`<defs><linearGradient id="gtg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${f1(YT(t.hi))}" y2="${f1(YT(t.lo))}"><stop offset="${zo}" stop-color="var(--gw)"/><stop offset="${zo}" stop-color="var(--gc)"/></linearGradient></defs><path d="${path(T,YT)}" fill="none" stroke="url(#gtg)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  // icons, wind arrows and hours sit on round local hours
+  const ev=m=>[1,2,3,6,12,24].find(k=>k*px>=m)||24,iv=ev(34),av=ev(36),hv=ev(40);
+  const hour=h=>+hh(o.t0+h*H).slice(0,2);
+  for(let h=s;h<=e;h++){const H0=hour(h),x=X(h);
+    if(H0%iv===(iv>>1)&&x>10&&x<w-10){const A=Math.max(s,h-(iv>>1)+1),B=Math.min(e,A+iv-1),k=gIcon(A,B);if(k){let y=1e9;for(const q of T)if(Math.abs(q[0]-x)<=16)y=Math.min(y,YT(q[1]));g+=`<g data-i="${k}" transform="translate(${f1(x)} ${f1(Math.max(yT+4,y-17))})">${ICO[k]}</g>`}}
+    if(H0%av===(av>>1)&&x>10&&x<w-10){const d=gv('wind_direction_10m',h),v=gv('wind_speed_10m',h);if(d===d)g+=(v<.5?`<circle cx="${f1(x)}" cy="${f1(yA+13)}" r="2.5" fill="var(--mut)"/>`:`<path transform="translate(${f1(x)} ${f1(yA+13)}) rotate(${Math.round(d+180)%360})" d="M0 6.5V-6.5M-4-2.5L0-6.5L4-2.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`)+`<text x="${f1(x)}" y="${f1(yA+34)}" text-anchor="middle">${Math.round(v)}</text>`}
+    if(hv<24&&H0%hv===0&&x>14&&x<w-14)g+=`<text x="${f1(x)}" y="${Hh-4}" text-anchor="middle">${String(H0).padStart(2,'0')}</text>`}
+  $('gin').style.width=w+'px';const S1=$('gs');S1.setAttribute('width',w);S1.setAttribute('height',Hh);S1.innerHTML=g;$('gax').innerHTML=ax;gM={s,e,px,X};$('gline').style.top=top+4+'px'}
+function gHide(){gI=-1;$('gtip').hidden=$('gline').hidden=true}
+function gShow(h,say){if(!gM)return;h=Math.max(gM.s,Math.min(gM.e,h));gI=h;const o=GP.o,x=gM.X(h),l=$('gline');l.hidden=false;l.style.left=x-gM.px/2+'px';
+  const r=gRain(h),q=agreeAt(o,h,0),sn=snowShare(o,h,0),d=gv('wind_direction_10m',h),num=(k,u,f=0)=>{const v=gv(k,h);return v===v?(+v.toFixed(f)||0).toFixed(f)+u:null},t=o.t0+(h-1)*H;
+  const wd=gv('wind_speed_10m',h),rows=[['Temperature',num('temperature_2m',' °C',1)],[r>=.1&&sn>.5?'Snow or rain':'Rain',r===r?r.toFixed(1)+' mm':null],['Models with rain',q.n?`${q.w} of ${q.n}`:null],['Chance of rain',num('precipitation_probability','%')],['Wind',num('wind_speed_10m',' m/s')&&(wd<.5?'Calm':num('wind_speed_10m',' m/s')+(d===d?', '+DIRS[Math.round(d/45)%8]:''))],['Gusts',num('wind_gusts_10m',' m/s')],['Clouds',num('cloud_cover','%')],['Pressure',num('pressure_msl',' hPa')],['Humidity',num('relative_humidity_2m','%')],['UV index',num('uv_index','')]].filter(z=>z[1]!=null);
+  const T=$('gtip'),k=gIcon(h,h),hd=`${dd(t)}, ${hh(t)}–${hh(t+H)}`;T.innerHTML=`<b>${hd}</b>${INAMES[k]||''}<dl>${rows.map(z=>`<dt>${z[0]}</dt><dd>${z[1]}</dd>`).join('')}</dl>`;T.hidden=false;
+  if(say)$('gread').textContent=hd+'. '+(INAMES[k]||'')+'. '+rows.map(z=>z.join(' ')).join(', ');gPlace()}
+function gPlace(){if(gI<0||!gM)return;const sc0=$('gsc'),W=sc0.clientWidth,x=gM.X(gI)-gM.px/2-sc0.scrollLeft,T=$('gtip');if(x<-2||x>W+2){gHide();return}
+  const o=sc0.offsetLeft,w=T.offsetWidth;let l=x+14;if(l+w>W)l=x-14-w;T.style.left=o+Math.max(-o,Math.min(W-w,l))+'px';T.style.top=Math.max(0,Math.min(50,sc0.clientHeight-T.offsetHeight))+'px'}
+const gAt=e=>gM?gM.s+Math.floor((e.clientX-$('gin').getBoundingClientRect().left)/gM.px):0;
+$('gin').onpointermove=e=>{if(e.pointerType==='mouse')gShow(gAt(e))};$('gin').onpointerleave=e=>{if(e.pointerType==='mouse')gHide()};$('gin').onclick=e=>{const h=gAt(e);e.pointerType!=='mouse'&&Math.abs(h-gI)<=12/gM?.px&&gI>=0?gHide():gShow(h)};$('gsc').onscroll=gPlace;
+$('gsc').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||!gM)return;e.preventDefault();const sc0=$('gsc'),v=gM.s+Math.floor(sc0.scrollLeft/gM.px),h=Math.max(gM.s,Math.min(gM.e,gI<0?v:gI+d)),x=gM.X(h);if(x-gM.px<sc0.scrollLeft)sc0.scrollLeft=x-gM.px-40;else if(x>sc0.scrollLeft+sc0.clientWidth)sc0.scrollLeft=x-sc0.clientWidth+40;gShow(h,true)};
+$('gday').onclick=e=>{const d=+e.target.dataset.d;if(!d)return;const m=gM&&($('gsc').scrollLeft/gM.px);gDays=d;gDraw();if(gM)$('gsc').scrollLeft=m*gM.px};
+function gSub(){const o=GP?.o;$('gsub').textContent=!o?'':GP.short?`The 10-day forecast did not load${now()<lim?', because the free request limit is used up':''}. This is the saved forecast from ${hh(o.at)}.`:`Loaded ${hh(o.at)}. Rain is the middle value of up to 7 models. Days further ahead are less certain.`}
+async function gLoad(){const k=gKey(),n=++gN;
+  if(GP&&GP.k===k&&!GP.short&&now()-GP.o.at<H){$('gmsg').textContent='';gSub();gDraw();return}
+  GP=null;gDraw();gSub();$('gmsg').textContent='Loading the forecast';
+  let o=null,short=0;try{o=await load([+place.lat.toFixed(3)],[+place.lon.toFixed(3)],GH,GEX)}catch{o=PT||nearPt();short=1}
+  if(n!==gN||!$('gx').open)return;
+  $('gmsg').textContent=o?'':'The forecast did not load. Close this and try again in a minute.';GP=o&&{k,o,short};gSub();gDraw()}
+function gOpen(){if(innerWidth<700&&!gOpen.d){gDays=3;gOpen.d=1}$('gname').textContent=place.n;$('gx').showModal();$('gsc').scrollLeft=0;gLoad()}
+$('iexp').onclick=gOpen;$('gclose').onclick=()=>$('gx').close();$('gx').onclick=e=>{if(e.target!==$('gx'))return;const r=$('gx').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('gx').close()};
+new ResizeObserver(()=>{if($('gx').open&&GP)gDraw()}).observe($('gbody'));
 
 // ---------- road cameras ----------
 // [has weather station, id, lat, lon, road, km]. The feed packs pictures into map tiles, so only the one small tile around a clicked camera is loaded.
