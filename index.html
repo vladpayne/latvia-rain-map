@@ -672,6 +672,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,"Sego
 h1{font-size:22px;font-weight:800;line-height:1.1;margin:0}
 h2{font-size:17px;font-weight:800;margin:26px 0 8px}
 #status{font-size:13px;color:var(--mut);margin:4px 0 14px}
+#status:has(+#visits:not([hidden])){margin-bottom:0}#visits{font-size:13px;color:var(--mut);margin:2px 0 14px;font-variant-numeric:tabular-nums}
 #status.bad{color:var(--redt);font-weight:600}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -812,7 +813,7 @@ button,label,select{touch-action:manipulation;-webkit-tap-highlight-color:transp
 <div id="tl"><svg id="tls" aria-hidden="true"></svg><div id="head"></div><input id="slider" type="range" min="0" max="1" step="1" value="0" aria-label="Forecast time"></div>
 </section>
 <aside id="side">
-<div class="ttl"><h1>Latvia rain map</h1><span id="ver">v1.01.03</span></div><p id="status">Loading the forecast</p>
+<div class="ttl"><h1>Latvia rain map</h1><span id="ver">v1.01.04</span></div><p id="status">Loading the forecast</p><p id="visits" hidden></p>
 <div class="find"><input id="q" type="search" placeholder="Find a town" autocomplete="off" aria-label="Find a town"><button id="loc" class="btn">My location</button><div id="hits" hidden></div></div>
 <p id="pname"></p><p id="phead">Loading</p><p id="psub"></p>
 <div id="cmpbox"></div>
@@ -1395,6 +1396,12 @@ function back(){refresh();if(PT?.near&&now()>=lim)loadPoint();if(!webNow&&!camNo
 document.addEventListener('visibilitychange',()=>{if(document.hidden)away=now();else if(now()-away>20)back();else $('wv').querySelector('video[src]')?.play().catch(()=>{})});
 addEventListener('pageshow',e=>{if(e.persisted)back()});
 addEventListener('offline',()=>note(msgT));addEventListener('online',()=>{note(msgT);gotR=0;if(!PT||PT.near)loadPoint();back();again()});
+// Visit counter, kept by Abacus (jasoncameron.dev). It gets no cookies or place, only a +1. Opening the page again
+// within 30 minutes is the same visit. Only the published page counts, and if the service is down the line stays hidden.
+async function visits(){if(!/\.github\.io$/.test(location.hostname))return;const last=get('lvrain.visit')||0,add=now()-last>1800;
+  try{const q=await fetch(`https://abacus.jasoncameron.dev/${add?'hit':'get'}/ebedf746affe/d469146cf26534dc`,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)}),v=(await q.json()).value;if(!q.ok||!Number.isFinite(v))return;
+    if(add)put('lvrain.visit',now());$('visits').textContent=`${v.toLocaleString('en-GB')} page visit${v===1?'':'s'}`;$('visits').hidden=false}catch{}}
+visits();
 let ro=new ResizeObserver(()=>{map.invalidateSize({animate:false});strip()});ro.observe($('stage'));ro.observe($('tl'));
 sync();D=restore();build();drawLabels();panel();forecast();radarLoad();loadPoint();status();
 }</script></body></html>
